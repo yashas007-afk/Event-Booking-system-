@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    {% load static %}
+
+    <title>Bookings for {{ event.title }}</title>
+</head>
+<body>
+    <h1>Bookings for {{ event.title }}</h1>
+    <p>Date: {{ event.date }}</p>
+    <p>Time: {{ event.time }}</p>
+    <p>Venue: {{ event.venue }}</p>
+    <p>Total Seats Available: {{ event.available_seats }}</p>
+
+    <h2>Bookings</h2>
+    <ul>
+        {% for booking in bookings %}
+        <li>
+            Name: {{ booking.name }}<br>
+            Email: {{ booking.email }}<br>
+            Mobile Number: {{ booking.mobile_number }}<br>
+            Seats Booked: {{ booking.seats }}<br>
+            Booking Date: {{ booking.booking_date }}
+        </li>
+        {% empty %}
+        <p>No bookings yet for this event.</p>
+        {% endfor %}
+    </ul>
+</body>
+</html>

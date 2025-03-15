@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    {% load static %}
+
+    <title>Events</title>
+    <link rel="stylesheet" href="{% static 'events/style.css' %}">
+</head>
+<body>
+    <h1>Upcoming Events</h1>
+    <ul>
+        {% for event in events %}
+        <li>
+            <a href="{% url 'event_detail' event.id %}">{{ event.title }}</a><br>
+            Date: {{ event.date }} | Time: {{ event.time }}<br>
+            Venue: {{ event.venue }}<br>
+            Seats Available: {{ event.available_seats }}
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
